@@ -1,0 +1,11 @@
+build/
+Release/
+*.o
+*.elf
+*.sav
+*.st0
+*.sdf
+*.suo
+*.user
+roms/*.gba
+!roms/gbatest.gba
