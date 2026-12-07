@@ -1,0 +1,24 @@
+name: Build Xbox 360 (XEX)
+# Precisa de um runner proprio (self-hosted) em um Windows com Visual Studio 2010
+# e o Xbox 360 XDK instalados, com a etiqueta "xdk". O XDK e da Microsoft e
+# nao pode ser colocado no repositorio nem existe nos runners do GitHub.
+on: workflow_dispatch
+jobs:
+  xex:
+    runs-on: [self-hosted, windows, xdk]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        shell: cmd
+        run: |
+          "%WINDIR%\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe" platform\xbox360\gba-emulator.sln /p:Configuration=Release "/p:Platform=Xbox 360"
+      - name: Montar a pasta
+        shell: cmd
+        run: |
+          mkdir pacote\roms pacote\saves
+          copy platform\xbox360\Release\gba-emulator.xex pacote\default.xex
+          copy roms\gbatest.gba pacote\roms\
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gba-emulator-xbox360
+          path: pacote
