@@ -1,0 +1,19 @@
+name: Testes
+on: [push, workflow_dispatch]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ferramentas
+        run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - name: Compilar a ROM de teste
+        run: sh testrom/build.sh
+      - name: Testar o emulador
+        run: sh testar.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rom-e-tela-de-teste
+          path: |
+            roms/gbatest.gba
+            build/tela.ppm
